@@ -3,8 +3,9 @@
 spec: 카드 목록. kind = cover(사진 전체) | photo(위 사진+아래 글) | sheet(활동지 표) | color(색 바탕) | program(사진+시간표) | end(문의)
 공통: title(줄바꿈 \\n), body, color(blue|orange|green|red), photo, pos(사진 위치 예 '50% 30%')
 sheet: cols, rows / color: items / program: rows[[때,과목,한 줄]] / cover: label, cue(예 '넘겨 보기 →', 영상·자동 넘김이면 뺀다)
+맨 뒤에 reel 을 붙이면 릴스용 1080x1920(이름-r1.jpg ...)만 만든다. 위 200px, 아래 370px는 페이스북 버튼 자리라 글을 두지 않는다.
 결과: 이름-1.jpg ... 이름-cover.jpg(목록용 정사각형)"""
-import sys,json,base64,os,html,pathlib
+import re,sys,json,base64,os,html,pathlib
 from playwright.sync_api import sync_playwright
 spec,src,out,name=json.load(open(sys.argv[1],encoding="utf-8")),sys.argv[2],sys.argv[3],sys.argv[4]
 B=pathlib.Path(__file__).resolve().parent.parent
@@ -37,11 +38,18 @@ def card(s,i,n,H=1350):
         return ph(500)+f'<div style="position:absolute;left:72px;right:64px;top:546px"><h1 style="font-size:64px;color:{c}">{e(s["title"])}</h1><p style="margin:14px 0 26px;font-size:36px">{e(s["body"])}</p><table>{rw}</table></div>'+lg+no
     q="".join(g(x,c2,f"width:150px;left:{72+j*182}px;top:110px") for j,(x,c2) in enumerate([("blue","#225F9C"),("orange","#E97132"),("green","#4EA72E"),("red","#FF0000")]))
     return q+f'<div style="position:absolute;left:72px;right:64px;top:370px"><h1 style="font-size:84px">{e(s["title"])}</h1><p style="margin-top:34px">{e(s["body"])}</p><div style="margin-top:56px;border-top:4px solid #15243A;padding-top:34px;font-size:44px;font-weight:900;line-height:1.7">055-755-4988<br>modeun.or.kr</div></div>'+lg+no
+REEL=sys.argv[5:]==["reel"]
+RC=".in{position:absolute;left:0;top:200px;width:1080px;height:1350px}"
+def reel(s,i,n):
+    if s["kind"]=="cover":return card(s,i,n,1920).replace("bottom:170px","bottom:430px")
+    h=card(s,i,n);h=re.sub(r'class="ph" style="height:(\d+)px',lambda m:f'class="ph" style="top:-200px;height:{int(m[1])+200}px',h)
+    return '<div class="in">'+h.replace('position:absolute;inset:0;background','position:absolute;left:0;right:0;top:-200px;bottom:-370px;background')+'</div>'+('' if s['kind']=='color' else '<div style="position:absolute;left:0;right:0;bottom:0;height:350px;background:#15243A"></div>')
 os.makedirs(out,exist_ok=True)
 with sync_playwright() as p:
     b=p.chromium.launch(executable_path="/usr/bin/google-chrome",args=["--no-sandbox"])
     J=[(s,i,1350,f"{name}-{i}.jpg") for i,s in enumerate(spec,1)]+[(spec[0],1,1080,f"{name}-cover.jpg")]
+    if REEL:J=[(s,i,1920,f"{name}-r{i}.jpg") for i,s in enumerate(spec,1)]
     for s,i,H,f in J:
-        w=b.new_page(viewport={"width":1080,"height":H});w.set_content(f'<meta charset=utf-8><style>{CSS}body{{height:{H}px}}</style>'+card(s,i,len(spec),H));w.wait_for_timeout(150)
+        w=b.new_page(viewport={"width":1080,"height":H});w.set_content(f'<meta charset=utf-8><style>{CSS}body{{height:{H}px}}{RC}</style>'+(reel(s,i,len(spec)) if REEL else card(s,i,len(spec),H)));w.wait_for_timeout(150)
         w.screenshot(path=os.path.join(out,f),type="jpeg",quality=88);w.close()
     b.close()
