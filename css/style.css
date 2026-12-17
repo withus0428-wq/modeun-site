@@ -41,7 +41,7 @@ a:hover{color:#164A7E}
 .btn-green:hover{background:#24591B}
 .btn[disabled]{background:#EEECE6;color:#6B6F7A;cursor:not-allowed}
 .menu-btn{display:none;width:48px;height:48px;border-radius:12px;border:1px solid var(--line-2);background:#fff;cursor:pointer;align-items:center;justify-content:center}
-@media (max-width:900px){
+@media (max-width:1040px){
   .menu-btn{display:inline-flex}
   .nav{display:none;position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch;gap:0;padding:8px 24px 20px}
   .nav.open{display:flex}

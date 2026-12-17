@@ -1,0 +1,20 @@
+.posts{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:40px 28px}
+.post-card{display:flex;flex-direction:column;gap:8px;color:var(--ink);text-decoration:none}
+.post-card img{width:100%;height:auto;border-radius:14px;margin-bottom:8px}
+.post-card h2,.post-card h3{font-size:19px;line-height:1.5}
+.post-card:hover h2,.post-card:hover h3{color:var(--blue);text-decoration:underline;text-underline-offset:4px}
+.post-card .cat{font-size:15px;font-weight:700;color:var(--blue)}
+.post-card time{font-size:15px;color:var(--ink-3)}
+.blog-list{padding:72px 0 96px}
+.post{max-width:720px;margin:0 auto;padding:56px 24px 96px;font-size:18px;line-height:1.85}
+.post .back{display:inline-block;font-size:16px;font-weight:700;padding:8px 0}
+.post h1{font-size:clamp(28px,4.4vw,40px);font-weight:900;line-height:1.4;margin:8px 0 12px}
+.post .meta{margin:0 0 28px;font-size:16px;color:var(--ink-3)}
+.post h2{font-size:24px;margin:48px 0 12px}
+.post p{margin:0 0 20px}
+.post img{width:100%;height:auto;border-radius:14px;margin:0 0 32px}
+.post ul{padding-left:22px;margin:0 0 24px}
+.post li{margin-bottom:8px}
+.post .tags{list-style:none;padding:0;margin:40px 0 32px;display:flex;flex-wrap:wrap;gap:4px 14px;font-size:16px;color:var(--ink-3)}
+.post .tags li{margin:0}
+.post .note-box{line-height:1.6}

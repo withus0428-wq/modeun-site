@@ -10,3 +10,8 @@
 index.html     첫 화면 (교육과정, 사업주훈련, 인권컨설팅, 교육 문의)
 group.html     집합교육 일정·신청·신청 내역 조회
 outreach.html  찾아가는 인권특강 신청
+
+[모든사람 이야기 (블로그)]
+- blog/posts/번호-영문주소.md 에 글을 넣고 python3 blog/build.py 를 실행하면
+  글 페이지, 목록, 첫 화면 최근 글, rss.xml, sitemap.xml 이 함께 만들어집니다.
+- 그림은 blog/img/ 에 둡니다. blog/make_blog_images.py 는 대표 이미지 틀입니다.
