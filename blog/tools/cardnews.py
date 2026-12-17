@@ -2,7 +2,7 @@
 """교육 이야기 카드뉴스(1080x1350). python3 blog/tools/cardnews.py spec.json 사진폴더 출력폴더 이름
 spec: 카드 목록. kind = cover(사진 전체) | photo(위 사진+아래 글) | sheet(활동지 표) | color(색 바탕) | program(사진+시간표) | end(문의)
 공통: title(줄바꿈 \\n), body, color(blue|orange|green|red), photo, pos(사진 위치 예 '50% 30%')
-sheet: cols, rows / color: items / program: rows[[때,과목,한 줄]] / cover: label
+sheet: cols, rows / color: items / program: rows[[때,과목,한 줄]] / cover: label, cue(예 '넘겨 보기 →', 영상·자동 넘김이면 뺀다)
 결과: 이름-1.jpg ... 이름-cover.jpg(목록용 정사각형)"""
 import sys,json,base64,os,html,pathlib
 from playwright.sync_api import sync_playwright
@@ -22,7 +22,7 @@ def card(s,i,n,H=1350):
     no=f'<div class="no">{i}/{n}</div>';lg=f'<img class="lg" src="{LOGO}">'
     if k=="cover":
         return ph(H)+f'''<div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(9,20,38,0) 34%,rgba(9,20,38,.82) 80%)"></div>
-<div style="position:absolute;left:72px;right:60px;bottom:{170 if H>1100 else 80}px;color:#fff"><div style="font-size:36px;font-weight:700;margin-bottom:22px">{e(s["label"])}</div><h1 style="font-size:98px">{e(s["title"])}</h1></div>'''+(f'<div class="no" style="color:#fff;opacity:.9;font-size:34px">넘겨 보기 →</div>' if H>1100 else "")
+<div style="position:absolute;left:72px;right:60px;bottom:{170 if H>1100 else 80}px;color:#fff"><div style="font-size:36px;font-weight:700;margin-bottom:22px">{e(s["label"])}</div><h1 style="font-size:98px">{e(s["title"])}</h1></div>'''+(f'<div class="no" style="color:#fff;opacity:.9;font-size:34px">{e(s["cue"])}</div>' if H>1100 and s.get("cue") else "")
     if k=="photo":
         return ph(760)+f'<div style="position:absolute;left:72px;right:64px;top:808px"><h1 style="font-size:68px;color:{c}">{e(s["title"])}</h1><p style="margin-top:22px">{e(s["body"])}</p></div>'+lg+no
     if k=="sheet":

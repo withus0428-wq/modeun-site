@@ -19,3 +19,4 @@ outreach.html  찾아가는 인권특강 신청
 [교육 카드뉴스]
 - blog/tools/blur_faces.py 로 사진 속 교육생 얼굴을 가리고, blog/tools/cardnews.py 로 카드뉴스를 만듭니다.
 - 이 저장소는 공개입니다. 얼굴을 가리지 않은 원본 사진과 개인정보는 넣지 마세요.
+- 글 속 카드뉴스는 blog/cards.js 가 자동으로 넘깁니다. blog/tools/cardvideo.py 로 같은 카드를 영상(blog/video/)으로 만듭니다.

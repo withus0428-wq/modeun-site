@@ -16,7 +16,7 @@ def md(t,base="img/"):
         m=re.fullmatch(r'!\[(.*?)\]\((.+?)\)',b.strip())
         if b.startswith(":::cards"):
             L=[re.fullmatch(r'!\[(.*?)\]\((.+?)\)',l.strip()) for l in b.splitlines()[1:] if l.strip().startswith("!")]
-            o.append('<div class="cards" tabindex="0" role="region" aria-label="카드뉴스, 옆으로 넘겨 보기">'+"".join(f'<img src="{base}{e(x[2])}" alt="{e(x[1])}" width="1080" height="1350">' for x in L)+'</div><p class="hint">옆으로 넘겨 보세요. 모두 '+str(len(L))+'장입니다.</p>')
+            o.append('<div class="cards" tabindex="0" role="region" aria-label="카드뉴스, 옆으로 넘겨 보기">'+"".join(f'<img src="{base}{e(x[2])}" alt="{e(x[1])}" width="1080" height="1350" data-s="{min(8,3.6+len(x[1])*.055):.1f}">' for x in L)+'</div><p class="hint">옆으로 넘겨 보세요. 모두 '+str(len(L))+'장입니다.</p>')
         elif m:o.append(f'<img src="{base}{e(m[2])}" alt="{e(m[1])}" loading="lazy">')
         elif b.startswith("## "):o.append(f"<h2>{inl(b[3:])}</h2>")
         elif b.startswith("- "):o.append("<ul>"+"".join(f"<li>{inl(l[2:])}</li>" for l in b.splitlines())+"</ul>")
@@ -65,6 +65,7 @@ def page(title,desc,url,img,main,typ="website",head=head):
 {foot}
 <script src="../js/config.js"></script>
 <script src="../js/site.js"></script>
+<script src="cards.js"></script>
 </body>
 </html>
 '''
